@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - WhatsApp Web navigation now waits for `DOMContentLoaded` with a timeout instead of waiting indefinitely for every non-essential static asset before the QR can be generated.
 - If Puppeteer's bundled Chrome is unavailable, the server now falls back to an installed Chrome/Chromium/Brave/Edge browser. The built-in `systray` is only started on Windows outside Electron.
 - Connection failures now stop the loading spinner, re-enable the QR button, and show the actual error in the dashboard instead of loading forever. Log/history/toast values are also HTML-escaped before rendering.
+- Windows CI/tag builds no longer fail waiting for `GH_TOKEN`: electron-builder now runs with `--publish never`, and the GitHub Actions workflow handles release upload itself.
 
 ## [2.0.2] - 2026-08-02
 

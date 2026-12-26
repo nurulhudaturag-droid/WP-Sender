@@ -7,7 +7,7 @@ BulkSender is a Windows-targeted desktop app for local WhatsApp bulk messaging. 
 - `npm install`, then `npm start` (alias `npm run dev`) runs `node server.js` at `http://localhost:5000` (Node >= 18). On Linux without Puppeteer's Chrome, `findChromePath()` falls back to an installed Chrome/Chromium/Brave; `PUPPETEER_EXECUTABLE_PATH` overrides it.
 - `npm run desktop` runs Electron directly (`electron .`) for dev.
 - `npm run download:chrome` runs `scripts/prepare-puppeteer-cache.ps1` to populate `.puppeteer-cache` (Windows/PowerShell only; required before packaging).
-- `npm run dist:win` builds `dist/BulkSender-Setup-<version>.exe` via `download:chrome && electron-builder --win nsis`; `npm run pack:win` builds unpacked output. Both are Windows-only.
+- `npm run dist:win` builds `dist/BulkSender-Setup-<version>.exe` via `download:chrome && electron-builder --win nsis --publish never`; `npm run pack:win` builds unpacked output. Both are Windows-only. `--publish never` is required so tag builds don't fail looking for `GH_TOKEN`; the workflow publishes releases itself.
 - No tests/lint/typecheck commands exist. For JS edits, run `node --check server.js electron-main.js public/app.js` and smoke-test the server/API manually; do not assume or add test tooling unless asked.
 - `.github/workflows/windows-release.yml` runs `npm ci` + `npm run dist:win` on `windows-latest` (Node 20), triggered by pushes to `main`, `v*` tags, or manual dispatch. Every run uploads the installer artifact; tag runs also publish it to a GitHub Release. Keep `package.json` version, `CHANGELOG.md`, and the `BulkSender v...` startup banner in `server.js` in sync.
 

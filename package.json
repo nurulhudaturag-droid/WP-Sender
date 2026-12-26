@@ -8,8 +8,8 @@
     "dev": "node server.js",
     "desktop": "electron .",
     "download:chrome": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/prepare-puppeteer-cache.ps1",
-    "dist:win": "npm run download:chrome && electron-builder --win nsis",
-    "pack:win": "npm run download:chrome && electron-builder --win dir"
+    "dist:win": "npm run download:chrome && electron-builder --win nsis --publish never",
+    "pack:win": "npm run download:chrome && electron-builder --win dir --publish never"
   },
   "keywords": [
     "whatsapp",
