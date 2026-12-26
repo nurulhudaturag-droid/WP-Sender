@@ -27,12 +27,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Malaviya24/Whatsapp-Bulk-Sender.git"
+    "url": "https://github.com/nurulhudaturag-droid/WP-Sender.git"
   },
   "bugs": {
-    "url": "https://github.com/Malaviya24/Whatsapp-Bulk-Sender/issues"
+    "url": "https://github.com/nurulhudaturag-droid/WP-Sender/issues"
   },
-  "homepage": "https://github.com/Malaviya24/Whatsapp-Bulk-Sender#readme",
+  "homepage": "https://github.com/nurulhudaturag-droid/WP-Sender#readme",
   "engines": {
     "node": ">=18.0.0"
   },

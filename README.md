@@ -9,7 +9,7 @@
 A professional desktop application for sending bulk WhatsApp messages with anti-ban protection, media support, and real-time delivery tracking.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![GitHub release](https://img.shields.io/github/v/release/Malaviya24/Whatsapp-Bulk-Sender?include_prereleases&label=release)](https://github.com/Malaviya24/Whatsapp-Bulk-Sender/releases/latest)
+[![GitHub release](https://img.shields.io/github/v/release/nurulhudaturag-droid/WP-Sender?include_prereleases&label=release)](https://github.com/nurulhudaturag-droid/WP-Sender/releases/latest)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)](#)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
@@ -70,10 +70,12 @@ Most WhatsApp bulk senders are either expensive paid tools, fragile Python scrip
 
 For normal users, download the Windows installer from GitHub Releases:
 
-1. Open the [Latest Release](https://github.com/Malaviya24/Whatsapp-Bulk-Sender/releases/latest)
-2. Download `BulkSender-Setup-2.0.3.exe`
+1. Open the [Latest Release](https://github.com/nurulhudaturag-droid/WP-Sender/releases/latest)
+2. Download [BulkSender-Setup-2.0.3.exe](https://github.com/nurulhudaturag-droid/WP-Sender/releases/download/v2.0.3/BulkSender-Setup-2.0.3.exe)
 3. Double-click the installer
 4. Launch **BulkSender** from the Desktop or Start Menu
+
+Direct links: [Repository](https://github.com/nurulhudaturag-droid/WP-Sender) · [Latest Release](https://github.com/nurulhudaturag-droid/WP-Sender/releases/latest) · [Installer v2.0.3](https://github.com/nurulhudaturag-droid/WP-Sender/releases/download/v2.0.3/BulkSender-Setup-2.0.3.exe) · [Issues](https://github.com/nurulhudaturag-droid/WP-Sender/issues)
 
 No Node.js, npm, command prompt, or coding setup is required. The desktop installer bundles the app runtime and the browser engine needed for WhatsApp Web automation.
 
@@ -96,7 +98,7 @@ Upload this `.exe` file to a GitHub Release so users can download and install Bu
 
 ### Option 2: One-Click Script Install
 
-1. **Download** the latest release ZIP from the [Latest Release](https://github.com/Malaviya24/Whatsapp-Bulk-Sender/releases/latest) page (or download this repo as ZIP)
+1. **Download** the latest release ZIP from the [Latest Release](https://github.com/nurulhudaturag-droid/WP-Sender/releases/latest) page (or download this repo as ZIP)
 2. **Extract** the ZIP to any folder (e.g., `C:\BulkSender`)
 3. **Double-click** `install.bat`
 4. Wait while it auto-installs everything (Node.js if needed, packages, shortcuts)
@@ -113,8 +115,8 @@ The installer handles:
 
 ```bash
 # Clone this repository
-git clone https://github.com/Malaviya24/Whatsapp-Bulk-Sender.git
-cd Whatsapp-Bulk-Sender
+git clone https://github.com/nurulhudaturag-droid/WP-Sender.git
+cd WP-Sender
 
 # Install dependencies
 npm install
@@ -234,19 +236,24 @@ You can also change these from the **Settings** page in the dashboard.
 ## 📁 Project Structure
 
 ```
-BulkSender/
+WP-Sender/
 ├── install.bat              # One-click installer
 ├── BulkSender.vbs           # Silent launcher (used by desktop icon)
 ├── run.bat                  # Manual launcher (with console)
 ├── stop.bat                 # Stop the running server
 ├── uninstall.bat            # Clean uninstaller
 ├── package-for-share.bat    # Create shareable ZIP
+├── electron-main.js         # Electron desktop wrapper + tray
 ├── server.js                # Backend (Express + whatsapp-web.js)
-├── package.json             # Dependencies
-├── .env                     # Configuration (auto-created)
+├── package.json             # Dependencies & electron-builder config
+├── package-lock.json        # Locked dependency versions
+├── .env.example             # Example configuration
 ├── README.md                # This file
 ├── LICENSE                  # MIT License
 ├── CONTRIBUTING.md          # How to contribute
+├── SECURITY.md              # Security policy
+├── CHANGELOG.md             # Release notes
+├── AGENTS.md                # Developer/agent notes
 ├── assets/
 │   └── icon.ico             # App icon (multiple sizes)
 ├── public/                  # Frontend
@@ -254,10 +261,14 @@ BulkSender/
 │   ├── styles.css           # Styles
 │   ├── app.js               # Client JavaScript
 │   └── logo.png             # Logo image
-└── scripts/                 # PowerShell helpers
-    ├── create-icon.ps1      # Generate .ico file
-    ├── create-png-logo.ps1  # Generate .png logo
-    └── create-shortcuts.ps1 # Create desktop/start menu shortcuts
+├── scripts/                 # PowerShell helpers
+│   ├── create-icon.ps1      # Generate .ico file
+│   ├── create-png-logo.ps1  # Generate .png logo
+│   ├── create-shortcuts.ps1 # Create desktop/start menu shortcuts
+│   └── prepare-puppeteer-cache.ps1 # Bundle Chromium for installer
+└── .github/
+    └── workflows/
+        └── windows-release.yml # Windows build + GitHub Release CI
 ```
 
 ## 🤝 Contributing
@@ -275,8 +286,8 @@ BulkSender/
 ### Development Setup
 
 ```bash
-git clone https://github.com/Malaviya24/Whatsapp-Bulk-Sender.git
-cd Whatsapp-Bulk-Sender
+git clone https://github.com/nurulhudaturag-droid/WP-Sender.git
+cd WP-Sender
 npm install
 npm start
 ```
@@ -292,7 +303,7 @@ Make your changes, test them, then submit a PR. See [CONTRIBUTING.md](CONTRIBUTI
 - [ ] Auto-reply bot mode
 - [ ] CSV variable replacement (`{{Name}}`, `{{Company}}`)
 - [ ] macOS / Linux support
-- [ ] Built-in installer (.exe with electron-builder)
+- [x] Built-in installer (.exe with electron-builder)
 
 Pick any of these and submit a PR!
 
